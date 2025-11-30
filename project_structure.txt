@@ -1,0 +1,139 @@
+talent-booking-saas/
+│
+├── .agent/                           # Agent workflows and configurations
+│   └── workflows/
+│
+├── backend/                          # Python/Antigravity Backend
+│   ├── __init__.py
+│   ├── main.py                       # FastAPI/Flask application entry point
+│   ├── config.py                     # Environment variables, Firebase config
+│   │
+│   ├── core/                         # Core application logic
+│   │   ├── __init__.py
+│   │   ├── firebase_admin.py         # Firebase Admin SDK initialization
+│   │   ├── auth.py                   # JWT verification, auth decorators
+│   │   ├── permissions.py            # Role-based access control (RBAC)
+│   │   └── exceptions.py             # Custom exception handlers
+│   │
+│   ├── middleware/                   # Request/Response middleware
+│   │   ├── __init__.py
+│   │   ├── auth_middleware.py        # JWT token verification middleware
+│   │   ├── admin_middleware.py       # Super-admin verification
+│   │   └── rate_limiter.py           # API rate limiting
+│   │
+│   ├── models/                       # Pydantic models for validation
+│   │   ├── __init__.py
+│   │   ├── user.py                   # User, TalentProfile, ClientProfile
+│   │   ├── booking.py                # Booking, ShootDetails, CallSheet
+│   │   ├── payment.py                # Payment, Escrow, Transaction
+│   │   ├── portfolio.py              # Portfolio, PortfolioItem, Category
+│   │   ├── contract.py               # UsageAgreement, Contract
+│   │   └── dispute.py                # Dispute, Resolution, Suspension
+│   │
+│   ├── services/                     # Business logic layer
+│   │   ├── __init__.py
+│   │   ├── user_service.py           # User CRUD, profile management
+│   │   ├── talent_service.py         # Talent onboarding, portfolio management
+│   │   ├── client_service.py         # Client verification, background checks
+│   │   ├── booking_service.py        # Booking creation, talent selection
+│   │   ├── payment_service.py        # Escrow, payment processing, tax forms
+│   │   ├── contract_service.py       # Contract generation, e-signatures
+│   │   ├── dispute_service.py        # Dispute handling, refunds, suspensions
+│   │   ├── notification_service.py   # Email/SMS notifications
+│   │   ├── search_service.py         # Talent search and filtering
+│   │   └── analytics_service.py      # Metrics and dashboard data
+│   │
+│   ├── api/                          # API route handlers
+│   │   ├── __init__.py
+│   │   ├── v1/
+│   │   │   ├── __init__.py
+│   │   │   ├── auth.py               # Login, signup, token refresh
+│   │   │   ├── users.py              # User profile endpoints
+│   │   │   ├── talent.py             # Talent-specific endpoints
+│   │   │   ├── clients.py            # Client-specific endpoints
+│   │   │   ├── bookings.py           # Booking management
+│   │   │   ├── payments.py           # Payment processing
+│   │   │   ├── portfolios.py         # Portfolio CRUD
+│   │   │   ├── search.py             # Talent search
+│   │   │   ├── disputes.py           # Dispute management
+│   │   │   ├── analytics.py          # User dashboard metrics
+│   │   │   └── admin/                # Admin-only endpoints
+│   │   │       ├── __init__.py
+│   │   │       ├── users.py          # User approval/suspension
+│   │   │       ├── bookings.py       # All bookings overview
+│   │   │       ├── analytics.py      # System-wide metrics
+│   │   │       └── disputes.py       # Dispute resolution
+│   │
+│   ├── utils/                        # Utility functions
+│   │   ├── __init__.py
+│   │   ├── validators.py             # Custom validation functions
+│   │   ├── formatters.py             # Data formatting utilities
+│   │   ├── file_upload.py            # Firebase Storage integration
+│   │   ├── email_templates.py        # Email template rendering
+│   │   └── tax_forms.py              # Tax form generation (1099, etc.)
+│   │
+│   ├── tasks/                        # Background tasks (Celery/Cloud Tasks)
+│   │   ├── __init__.py
+│   │   ├── payment_tasks.py          # Scheduled payment processing
+│   │   ├── notification_tasks.py     # Batch notifications
+│   │   ├── tax_tasks.py              # End-of-year tax form generation
+│   │   └── marketing_tasks.py        # Automated outreach campaigns
+│   │
+│   └── tests/                        # Backend tests
+│       ├── __init__.py
+│       ├── test_auth.py
+│       ├── test_bookings.py
+│       ├── test_payments.py
+│       └── test_admin.py
+│
+├── frontend/                         # Frontend (if using Antigravity's frontend)
+│   ├── static/                       # Static assets
+│   │   ├── css/
+│   │   ├── js/
+│   │   └── images/
+│   │
+│   ├── templates/                    # HTML templates
+│   │   ├── base.html
+│   │   ├── auth/
+│   │   │   ├── login.html
+│   │   │   └── signup.html
+│   │   ├── talent/
+│   │   │   ├── dashboard.html
+│   │   │   ├── portfolio.html
+│   │   │   └── bookings.html
+│   │   ├── client/
+│   │   │   ├── dashboard.html
+│   │   │   ├── search.html
+│   │   │   └── bookings.html
+│   │   └── admin/
+│   │       ├── dashboard.html
+│   │       ├── users.html
+│   │       └── analytics.html
+│   │
+│   └── components/                   # Reusable UI components
+│       ├── navbar.html
+│       ├── footer.html
+│       └── booking_card.html
+│
+├── firebase/                         # Firebase-specific configurations
+│   ├── firestore.rules               # Firestore security rules
+│   ├── storage.rules                 # Firebase Storage security rules
+│   └── service-account-key.json      # Firebase Admin SDK credentials (GITIGNORED)
+│
+├── docs/                             # Documentation
+│   ├── api_documentation.md          # API endpoint documentation
+│   ├── data_model.md                 # Firestore data structure
+│   ├── deployment.md                 # Deployment instructions
+│   └── workflows.md                  # User workflow diagrams
+│
+├── scripts/                          # Utility scripts
+│   ├── init_firebase.py              # Initialize Firebase collections
+│   ├── seed_data.py                  # Seed test data
+│   └── migrate_data.py               # Data migration scripts
+│
+├── .env.example                      # Environment variable template
+├── .gitignore                        # Git ignore rules
+├── requirements.txt                  # Python dependencies
+├── pyproject.toml                    # Python project configuration
+├── README.md                         # Project overview
+└── docker-compose.yml                # Docker setup (optional)
