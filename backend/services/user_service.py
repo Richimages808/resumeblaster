@@ -31,7 +31,7 @@ class UserService:
     USERS_COLLECTION = 'users'
     
     @staticmethod
-    async def create_user(user_data: UserCreate, firebase_uid: str) -> Dict[str, Any]:
+    def create_user(user_data: UserCreate, firebase_uid: str) -> Dict[str, Any]:
         """
         Create a new user in Firestore after Firebase Auth signup.
         
@@ -70,7 +70,7 @@ class UserService:
             user_ref.set(user_dict)
             
             # Set default role in Firebase Auth custom claims
-            await set_user_role(firebase_uid, UserRole.USER)
+            set_user_role(firebase_uid, UserRole.USER)
             
             logger.info(f"User created successfully: {firebase_uid}")
             
@@ -234,7 +234,7 @@ class UserService:
             raise
     
     @staticmethod
-    async def approve_user(uid: str, approval_data: UserApprovalRequest) -> Dict[str, Any]:
+    def approve_user(uid: str, approval_data: UserApprovalRequest) -> Dict[str, Any]:
         """
         Approve or reject a user (typically for talent applications).
         
@@ -270,7 +270,7 @@ class UserService:
                     talent_profile_ref = user_ref.collection('talentProfile').limit(1)
                     if talent_profile_ref.get():
                         update_dict['role'] = UserRole.TALENT.value
-                        await set_user_role(uid, UserRole.TALENT)
+                        set_user_role(uid, UserRole.TALENT)
             
             user_ref.update(update_dict)
             

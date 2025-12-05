@@ -30,7 +30,7 @@ class ClientService:
     USERS_COLLECTION = 'users'
     
     @staticmethod
-    async def create_client_profile(uid: str, profile_data: ClientProfileCreate) -> Dict[str, Any]:
+    def create_client_profile(uid: str, profile_data: ClientProfileCreate) -> Dict[str, Any]:
         """
         Create client profile.
         
@@ -89,7 +89,7 @@ class ClientService:
             raise
     
     @staticmethod
-    async def initiate_verification(uid: str) -> Dict[str, Any]:
+    def initiate_verification(uid: str) -> Dict[str, Any]:
         """
         Initiate client verification via Stripe Identity or Business Verification.
         
@@ -173,7 +173,7 @@ class ClientService:
             raise
     
     @staticmethod
-    async def check_verification_status(uid: str) -> Dict[str, Any]:
+    def check_verification_status(uid: str) -> Dict[str, Any]:
         """
         Check verification status from Stripe.
         
@@ -221,7 +221,7 @@ class ClientService:
                 # Update user role to client
                 from backend.core.permissions import UserRole, set_user_role
                 user_ref.update({'role': UserRole.CLIENT.value})
-                await set_user_role(uid, UserRole.CLIENT)
+                set_user_role(uid, UserRole.CLIENT)
                 
                 logger.info(f"Client {uid} verified successfully")
             
@@ -282,7 +282,7 @@ class ClientService:
             raise
     
     @staticmethod
-    async def manual_approve_client(uid: str, admin_notes: Optional[str] = None) -> Dict[str, Any]:
+    def manual_approve_client(uid: str, admin_notes: Optional[str] = None) -> Dict[str, Any]:
         """
         Manually approve a client (admin action).
         
@@ -317,7 +317,7 @@ class ClientService:
             # Update user role to client
             from backend.core.permissions import UserRole, set_user_role
             user_ref.update({'role': UserRole.CLIENT.value})
-            await set_user_role(uid, UserRole.CLIENT)
+            set_user_role(uid, UserRole.CLIENT)
             
             logger.info(f"Client {uid} manually approved by admin")
             

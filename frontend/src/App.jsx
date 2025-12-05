@@ -18,6 +18,7 @@ import Payments from './pages/Payments';
 import Splash from './pages/Splash';
 import Terms from './pages/Terms';
 import RequestAccount from './pages/RequestAccount';
+import VerifyEmail from './pages/VerifyEmail';
 import Onboarding from './pages/Onboarding';
 import SOSSelection from './pages/SOSSelection';
 
@@ -28,8 +29,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Splash />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
+          <Route path="/signup" element={<Navigate to="/request-account" replace />} />
           <Route path="/request-account" element={<RequestAccount />} />
+          <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/sos/:sosId" element={<SOSSelection />} />
           <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />

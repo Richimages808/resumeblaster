@@ -81,8 +81,8 @@ export default function Login() {
 
                 <div className="mt-6 text-center text-sm text-gray-500">
                     Don't have an account?{' '}
-                    <Link to="/signup" className="text-primary font-medium hover:underline">
-                        Sign Up
+                    <Link to="/request-account" className="text-primary font-medium hover:underline">
+                        Apply Now
                     </Link>
                 </div>
             </div>

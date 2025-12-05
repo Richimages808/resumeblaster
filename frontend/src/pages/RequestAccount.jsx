@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
     Upload, CheckCircle, AlertCircle, ChevronLeft, X, Play,
     Image as ImageIcon, Loader2, Camera, Palette, Scissors,
-    Shirt, Clapperboard, Monitor, User, Briefcase, FileText
+    Shirt, Clapperboard, Monitor, User, Briefcase, FileText, Sparkles
 } from 'lucide-react';
 import imageCompression from 'browser-image-compression';
 import { db, storage } from '../services/firebase';
@@ -201,29 +201,39 @@ export default function RequestAccount() {
 
             await Promise.all(uploadPromises);
 
-            // 2. Save to Firestore
-            await addDoc(collection(db, 'account_requests'), {
-                ...formData,
-                portfolio: portfolioUrls,
-                status: 'pending',
-                createdAt: serverTimestamp()
+            // 2. Submit to Backend API
+            const response = await fetch('/api/v1/auth/request-account', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    ...formData,
+                    portfolio: portfolioUrls
+                }),
             });
 
-            // 3. Trigger Email Notification (Best effort)
-            try {
-                // In development, this might fail if backend isn't running locally on port 5000
-                // In production, this hits the Firebase Function
-                await fetch('/api/v1/notifications/application-received', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: formData.email,
-                        name: formData.name
-                    })
-                });
-            } catch (emailErr) {
-                console.warn("Failed to trigger email notification:", emailErr);
-                // Don't block success state
+            if (!response.ok) {
+                const text = await response.text();
+                try {
+                    const errorData = JSON.parse(text);
+                    throw new Error(errorData.error || 'Failed to submit request');
+                } catch (e) {
+                    console.error('Raw error response:', text);
+                    throw new Error(`Server error (${response.status}): ${text.substring(0, 100)}...`);
+                }
+            }
+
+            const responseData = await response.json();
+
+            // Check for debug token (Development Mode)
+            if (responseData.debug_token) {
+                console.log("------------------------------------------------");
+                console.log("🔧 DEVELOPMENT MODE - EMAIL VERIFICATION");
+                console.log("Token:", responseData.debug_token);
+                console.log("Link:", `${window.location.origin}/verify-email?token=${responseData.debug_token}`);
+                console.log("------------------------------------------------");
+                alert(`DEV MODE: Email Verification Link logged to console.\nToken: ${responseData.debug_token}`);
             }
 
             setStep('success');
@@ -304,8 +314,8 @@ export default function RequestAccount() {
                 <div className="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-gray-50 to-transparent -z-10" />
 
                 <div className="max-w-md w-full bg-white rounded-3xl p-8 shadow-xl border border-gray-100 animate-in fade-in zoom-in duration-500">
-                    <div className="w-20 h-20 bg-black rounded-full flex items-center justify-center mb-6 mx-auto shadow-lg">
-                        <Sparkles className="w-10 h-10 text-yellow-400" />
+                    <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mb-6 mx-auto shadow-lg">
+                        <CheckCircle className="w-10 h-10 text-white" />
                     </div>
 
                     <h1 className="text-3xl font-bold mb-4 tracking-tight">Application Received!</h1>
@@ -315,10 +325,10 @@ export default function RequestAccount() {
                             Thanks for applying, <span className="font-bold text-black">{formData.name}</span>!
                         </p>
                         <p className="leading-relaxed">
-                            Our team is currently reviewing your portfolio images and details.
+                            We will review your request shortly and get back to you through email. Expect to hear back within the next 7 days.
                         </p>
-                        <div className="bg-gray-50 p-4 rounded-xl border border-gray-100 text-sm font-medium">
-                            You will receive a message shortly with your approval status.
+                        <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm font-medium text-blue-800">
+                            <strong>Next Step:</strong> Please check your email to verify your account. We cannot review your application until your email is verified.
                         </div>
                     </div>
 

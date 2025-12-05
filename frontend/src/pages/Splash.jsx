@@ -20,10 +20,14 @@ export default function Splash() {
                             <a href="#talent" className="hover:text-black transition-colors">Talent</a>
                             <a href="#stories" className="hover:text-black transition-colors">Stories</a>
                         </div>
-                        <div className="flex items-center gap-4">
-                            <Link to="/login" className="text-lg font-medium hover:text-gray-900 px-5 py-2.5 rounded-full hover:bg-gray-100 transition-all hidden sm:block">Log In</Link>
-                            <Link to="/signup" className="bg-black text-white px-8 py-3 text-lg font-medium rounded-full hover:bg-gray-800 transition-all transform hover:scale-105 shadow-lg flex items-center gap-2">
-                                Sign Up <ArrowRight className="w-5 h-5" />
+                        <div className="flex items-center gap-2 md:gap-4">
+                            <Link to="/login" className="text-base md:text-lg font-medium text-black px-4 py-2 md:px-5 md:py-2.5 rounded-full border border-gray-200 hover:border-black hover:bg-gray-50 transition-all">
+                                Log In
+                            </Link>
+                            <Link to="/request-account" className="bg-black text-white px-4 py-2 md:px-8 md:py-3 text-base md:text-lg font-medium rounded-full hover:bg-gray-800 transition-all transform hover:scale-105 shadow-lg flex items-center gap-2">
+                                <span className="hidden md:inline">Apply Now</span>
+                                <span className="md:hidden">Apply</span>
+                                <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
                             </Link>
                         </div>
                     </div>
@@ -54,7 +58,7 @@ export default function Splash() {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-6 animate-in fade-in slide-in-from-bottom-16 duration-1000">
-                            <Link to="/signup" className="bg-black text-white px-10 py-5 text-xl font-bold rounded-full hover:bg-gray-800 transition-all transform hover:scale-105 shadow-xl flex items-center justify-center min-w-[200px]">
+                            <Link to="/request-account" className="bg-black text-white px-10 py-5 text-xl font-bold rounded-full hover:bg-gray-800 transition-all transform hover:scale-105 shadow-xl flex items-center justify-center min-w-[200px]">
                                 I'm a Client
                             </Link>
                             <Link to="/request-account" className="bg-white text-black border-2 border-gray-200 px-10 py-5 text-xl font-bold rounded-full hover:border-black transition-all flex items-center justify-center hover:bg-gray-50 min-w-[200px]">
@@ -182,7 +186,7 @@ export default function Splash() {
                             <h2 className="text-4xl font-bold mb-4">Success Stories</h2>
                             <p className="text-gray-500 text-lg">Real results from real creatives.</p>
                         </div>
-                        <Link to="/signup" className="hidden md:flex items-center font-bold text-lg hover:underline decoration-2 underline-offset-4">
+                        <Link to="/request-account" className="hidden md:flex items-center font-bold text-lg hover:underline decoration-2 underline-offset-4">
                             Read all stories <ArrowRight className="ml-2 w-5 h-5" />
                         </Link>
                     </div>
@@ -239,8 +243,8 @@ export default function Splash() {
                             Join the world's fastest growing creative network today.
                         </p>
                         <div className="flex flex-col sm:flex-row justify-center gap-6">
-                            <Link to="/signup" className="bg-white text-black px-12 py-6 text-2xl font-bold rounded-full hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl min-w-[240px]">
-                                Join as Client
+                            <Link to="/request-account" className="bg-white text-black px-12 py-6 text-2xl font-bold rounded-full hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl min-w-[240px]">
+                                Apply Now
                             </Link>
                             <Link to="/request-account" className="bg-transparent border-2 border-white text-white px-12 py-6 text-2xl font-bold rounded-full hover:bg-white hover:text-black transition-all min-w-[240px]">
                                 Join as Talent

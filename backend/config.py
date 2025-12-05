@@ -37,6 +37,7 @@ class Config:
     GOOGLE_API_KEY: str = os.getenv("GOOGLE_API_KEY", "")
     
     # Application Configuration
+    FRONTEND_URL: str = os.getenv("FRONTEND_URL", "https://virtualagency-22fda.web.app")
     SECRET_KEY: str = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
     # Auto-detect production if running in Cloud Functions (K_SERVICE or FUNCTION_NAME present)
     ENVIRONMENT: str = os.getenv(

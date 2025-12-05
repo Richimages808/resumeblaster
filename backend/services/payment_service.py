@@ -32,7 +32,7 @@ class PaymentService:
     USERS_COLLECTION = 'users'
     
     @staticmethod
-    async def create_stripe_connect_account(user_id: str, email: str) -> Dict[str, Any]:
+    def create_stripe_connect_account(user_id: str, email: str) -> Dict[str, Any]:
         """
         Create a Stripe Connect Express account for talent.
         
@@ -86,7 +86,7 @@ class PaymentService:
             raise
     
     @staticmethod
-    async def create_account_link(user_id: str) -> str:
+    def create_account_link(user_id: str) -> str:
         """
         Create an account link for Stripe Connect onboarding.
         
@@ -133,7 +133,7 @@ class PaymentService:
             raise
     
     @staticmethod
-    async def process_escrow_payment(
+    def process_escrow_payment(
         booking_id: str,
         payment_method_id: str
     ) -> Dict[str, Any]:
@@ -214,7 +214,7 @@ class PaymentService:
             raise
     
     @staticmethod
-    async def process_final_payment(
+    def process_final_payment(
         booking_id: str,
         payment_method_id: str
     ) -> Dict[str, Any]:
@@ -283,7 +283,7 @@ class PaymentService:
                 })
                 
                 # Schedule payout to talent
-                await PaymentService._schedule_payout(booking_id)
+                PaymentService._schedule_payout(booking_id)
             
             logger.info(f"Final payment processed for booking {booking_id}: ${remaining_amount}")
             
@@ -299,7 +299,7 @@ class PaymentService:
             raise
     
     @staticmethod
-    async def _schedule_payout(booking_id: str) -> None:
+    def _schedule_payout(booking_id: str) -> None:
         """
         Schedule payout to talent after payment terms.
         
@@ -335,7 +335,7 @@ class PaymentService:
             logger.error(f"Failed to schedule payout for booking {booking_id}: {str(e)}")
     
     @staticmethod
-    async def process_payout(booking_id: str) -> Dict[str, Any]:
+    def process_payout(booking_id: str) -> Dict[str, Any]:
         """
         Process payout to talent (called by background task).
         
@@ -442,7 +442,7 @@ class PaymentService:
             raise
     
     @staticmethod
-    async def process_refund(
+    def process_refund(
         booking_id: str,
         amount: Optional[float] = None,
         reason: Optional[str] = None

@@ -11,12 +11,16 @@ from backend.core.auth import require_auth
 from backend.core.exceptions import ValidationError, ConflictError
 from backend.models.user import UserCreate
 from backend.services.user_service import UserService
+from backend.services.email_service import email_service
+from backend.core.firebase_admin import db
+import uuid
+import datetime
 
 auth_bp = Blueprint('auth', __name__, url_prefix='/api/v1/auth')
 
 
 @auth_bp.route('/signup', methods=['POST'])
-async def signup():
+def signup():
     """
     Create a new user account.
     
@@ -48,7 +52,7 @@ async def signup():
         )
         
         # Create user in Firestore
-        user_dict = await UserService.create_user(user_data, user_record.uid)
+        user_dict = UserService.create_user(user_data, user_record.uid)
         
         return jsonify({
             'message': 'User created successfully',
@@ -78,6 +82,94 @@ def get_current_user():
         user_data = UserService.get_user(user_id)
         
         return jsonify({'user': user_data}), 200
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@auth_bp.route('/request-account', methods=['POST'])
+def request_account():
+    """
+    Submit an account request.
+    
+    Request Body:
+        {
+            "email": "user@example.com",
+            "first_name": "John",
+            "last_name": "Doe",
+            "role": "Model",
+            "portfolio": {...}
+        }
+    """
+    try:
+        data = request.get_json()
+        email = data.get('email')
+        
+        # Check if email already exists in Auth or Requests
+        try:
+            firebase_admin_instance.auth.get_user_by_email(email)
+            return jsonify({'error': 'Account with this email already exists'}), 409
+        except:
+            pass # User does not exist, proceed
+
+        # Generate verification token
+        token = str(uuid.uuid4())
+        
+        request_data = {
+            **data,
+            "status": "pending",
+            "verification_token": token,
+            "email_verified": False,
+            "created_at": datetime.datetime.utcnow(),
+            "updated_at": datetime.datetime.utcnow()
+        }
+        
+        # Store in Firestore
+        db.collection('account_requests').add(request_data)
+        
+        # Send verification email
+        email_service.send_verification_email(email, token)
+        
+        response_data = {'message': 'Account request submitted. Please check your email to verify.'}
+        
+        # In development, return the token for easier testing
+        from backend.config import config
+        if config.is_development():
+            response_data['debug_token'] = token
+            response_data['debug_message'] = 'DEVELOPMENT MODE: Use this token to verify email if SMTP is not configured.'
+        
+        return jsonify(response_data), 201
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@auth_bp.route('/verify-email', methods=['GET'])
+def verify_email():
+    """
+    Verify email using token.
+    """
+    try:
+        token = request.args.get('token')
+        if not token:
+            return jsonify({'error': 'Token is required'}), 400
+            
+        # Find request with this token
+        docs = db.collection('account_requests').where('verification_token', '==', token).limit(1).stream()
+        request_doc = next(docs, None)
+        
+        if not request_doc:
+            return jsonify({'error': 'Invalid or expired token'}), 400
+            
+        # Update status
+        doc_ref = db.collection('account_requests').document(request_doc.id)
+        doc_ref.update({
+            'email_verified': True,
+            'status': 'verified', # Ready for admin review
+            'updated_at': datetime.datetime.utcnow()
+        })
+        
+        return jsonify({'message': 'Email verified successfully. Your application is now under review.'}), 200
         
     except Exception as e:
         return jsonify({'error': str(e)}), 500

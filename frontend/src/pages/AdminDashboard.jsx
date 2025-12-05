@@ -169,11 +169,24 @@ export default function AdminDashboard() {
 
     const handleStatusUpdate = async (requestId, newStatus, email) => {
         try {
-            const requestRef = doc(db, 'account_requests', requestId);
-            await updateDoc(requestRef, {
-                status: newStatus,
-                updatedAt: serverTimestamp()
-            });
+            if (newStatus === 'approved') {
+                const response = await fetch(`/api/v1/admin/requests/${requestId}/approve`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Failed to approve request');
+                }
+            } else {
+                // For rejection or other status updates, update Firestore directly
+                const requestRef = doc(db, 'account_requests', requestId);
+                await updateDoc(requestRef, {
+                    status: newStatus,
+                    updatedAt: serverTimestamp()
+                });
+            }
 
             // Update local state
             setRequests(prev => prev.map(req =>
@@ -190,7 +203,7 @@ export default function AdminDashboard() {
             }
         } catch (error) {
             console.error("Error updating status:", error);
-            alert("Failed to update status.");
+            alert(`Failed to update status: ${error.message}`);
         }
     };
 

@@ -32,7 +32,7 @@ class DisputeService:
     BOOKINGS_COLLECTION = 'bookings'
     
     @staticmethod
-    async def create_dispute(
+    def create_dispute(
         user_id: str,
         dispute_data: DisputeCreate
     ) -> Dict[str, Any]:
@@ -139,7 +139,7 @@ class DisputeService:
             raise
     
     @staticmethod
-    async def resolve_dispute(
+    def resolve_dispute(
         dispute_id: str,
         admin_id: str,
         resolution_data: DisputeResolution
@@ -171,7 +171,7 @@ class DisputeService:
             # Process resolution action
             if resolution_data.action in [ResolutionAction.REFUND, ResolutionAction.PARTIAL_REFUND]:
                 # Process refund
-                await PaymentService.process_refund(
+                PaymentService.process_refund(
                     booking_id,
                     resolution_data.refund_amount,
                     f"Dispute resolution: {resolution_data.notes}"

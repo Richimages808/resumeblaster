@@ -128,7 +128,7 @@ class Permissions:
         return cls.has_role(user_role, UserRole.ADMIN)
 
 
-async def set_user_role(uid: str, role: UserRole) -> None:
+def set_user_role(uid: str, role: UserRole) -> None:
     """
     Set a user's role by updating their custom claims in Firebase Auth.
     
@@ -147,7 +147,7 @@ async def set_user_role(uid: str, role: UserRole) -> None:
         raise
 
 
-async def get_user_role(uid: str) -> Optional[UserRole]:
+def get_user_role(uid: str) -> Optional[UserRole]:
     """
     Get a user's role from their Firebase Auth custom claims.
     
