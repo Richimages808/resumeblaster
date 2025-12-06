@@ -57,6 +57,7 @@ def register_auth_middleware(app: Flask) -> None:
             f"IP: {request.remote_addr} - "
             f"User-Agent: {request.headers.get('User-Agent', 'Unknown')}"
         )
+        print(f"DEBUG: Request: {request.method} {request.path}")
     
     @app.after_request
     def add_security_headers(response):
@@ -71,6 +72,7 @@ def register_auth_middleware(app: Flask) -> None:
     def handle_authentication_error(error: AuthenticationError):
         """Handle authentication errors."""
         logger.warning(f"Authentication error: {error.message}")
+        print(f"DEBUG: Handling AuthenticationError: {error.message}", flush=True)
         return jsonify({
             'error': 'Authentication failed',
             'message': error.message

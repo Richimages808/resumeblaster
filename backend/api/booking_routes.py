@@ -11,6 +11,7 @@ from backend.models.booking import BookingCreate, BookingUpdate, BookingNegotiat
 from backend.services.booking_service import BookingService
 from backend.services.payment_service import PaymentService
 from backend.services.contract_service import ContractService
+from backend.services.license_service import LicenseService
 
 bookings_bp = Blueprint('bookings', __name__, url_prefix='/api/v1/bookings')
 
@@ -174,3 +175,38 @@ async def create_contract(booking_id: str):
         
     except Exception as e:
         return jsonify({'error': str(e)}), 500
+
+
+@bookings_bp.route('/license/options', methods=['GET'])
+@require_auth
+def get_license_options():
+    """Get available license options."""
+    try:
+        options = LicenseService.get_license_options()
+        return jsonify(options), 200
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@bookings_bp.route('/<booking_id>/license', methods=['GET'])
+@require_auth
+def get_license_agreement(booking_id: str):
+    """Get license agreement for a booking."""
+    try:
+        booking = BookingService.get_booking(booking_id, g.user_id)
+        
+        # In a real app, we'd fetch talent and client names properly
+        # For now, using placeholders or data from booking if available
+        agreement = LicenseService.generate_license_agreement(
+            booking_id=booking_id,
+            usage_rights=booking.get('usage_rights', {}),
+            talent_name="Talent Name", # Placeholder
+            client_name="Client Name"  # Placeholder
+        )
+        
+        return jsonify({'agreement': agreement}), 200
+    except ResourceNotFoundError as e:
+        return jsonify({'error': e.message}), 404
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+

@@ -21,6 +21,8 @@ import RequestAccount from './pages/RequestAccount';
 import VerifyEmail from './pages/VerifyEmail';
 import Onboarding from './pages/Onboarding';
 import SOSSelection from './pages/SOSSelection';
+import ClientSignup from './pages/ClientSignup';
+import ClientOnboarding from './pages/ClientOnboarding';
 
 function App() {
   return (
@@ -34,6 +36,8 @@ function App() {
           <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/sos/:sosId" element={<SOSSelection />} />
+          <Route path="/client-signup" element={<ClientSignup />} />
+          <Route path="/client-onboarding" element={<ProtectedRoute><ClientOnboarding /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
 
           {/* Protected App Routes */}

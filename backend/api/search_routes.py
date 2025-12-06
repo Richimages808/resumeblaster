@@ -37,6 +37,9 @@ def search_talent():
         limit = request.args.get('limit', 20, type=int)
         offset = request.args.get('offset', 0, type=int)
         
+        shoot_type = request.args.get('shoot_type')
+        budget = request.args.get('budget', type=float)
+        
         results = SearchService.search_talent(
             categories=categories,
             location_city=location_city,
@@ -44,6 +47,8 @@ def search_talent():
             min_rating=min_rating,
             max_rate=max_rate,
             availability_date=availability_date,
+            shoot_type=shoot_type,
+            budget=budget,
             limit=limit,
             offset=offset
         )

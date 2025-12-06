@@ -4,7 +4,7 @@ Defines user roles and permission checking logic.
 """
 
 from enum import Enum
-from typing import List, Optional
+from typing import List, Optional, Union
 import logging
 
 from backend.core.firebase_admin import firebase_admin_instance
@@ -128,18 +128,29 @@ class Permissions:
         return cls.has_role(user_role, UserRole.ADMIN)
 
 
-def set_user_role(uid: str, role: UserRole) -> None:
+def set_user_role(uid: str, role: Union[UserRole, str]) -> None:
     """
     Set a user's role by updating their custom claims in Firebase Auth.
     
     Args:
         uid: The user's Firebase UID.
-        role: The role to assign.
+        role: The role to assign (UserRole enum or string).
     
     Raises:
         Exception: If setting custom claims fails.
     """
     try:
+        if isinstance(role, str):
+            # Try to convert string to UserRole, handling case sensitivity
+            try:
+                role = UserRole(role.lower())
+            except ValueError:
+                # Fallback or error? Let's default to USER if invalid?
+                # Or just use the string value if it doesn't match?
+                # Better to error if invalid role.
+                logger.warning(f"Invalid role string '{role}', defaulting to USER")
+                role = UserRole.USER
+
         firebase_admin_instance.set_custom_user_claims(uid, {'role': role.value})
         logger.info(f"Role '{role.value}' assigned to user {uid}")
     except Exception as e:

@@ -58,7 +58,7 @@ export default function Splash() {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-6 animate-in fade-in slide-in-from-bottom-16 duration-1000">
-                            <Link to="/request-account" className="bg-black text-white px-10 py-5 text-xl font-bold rounded-full hover:bg-gray-800 transition-all transform hover:scale-105 shadow-xl flex items-center justify-center min-w-[200px]">
+                            <Link to="/client-signup" className="bg-black text-white px-10 py-5 text-xl font-bold rounded-full hover:bg-gray-800 transition-all transform hover:scale-105 shadow-xl flex items-center justify-center min-w-[200px]">
                                 I'm a Client
                             </Link>
                             <Link to="/request-account" className="bg-white text-black border-2 border-gray-200 px-10 py-5 text-xl font-bold rounded-full hover:border-black transition-all flex items-center justify-center hover:bg-gray-50 min-w-[200px]">

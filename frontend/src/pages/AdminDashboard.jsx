@@ -3,7 +3,7 @@ import {
     Users, DollarSign, AlertTriangle, CheckCircle, BarChart2,
     MoreHorizontal, X, ExternalLink, Mail, Database, FileText, Briefcase, TrendingUp, Plus, ChevronRight, Download, Siren
 } from 'lucide-react';
-import { db } from '../services/firebase';
+import { db, auth } from '../services/firebase';
 import {
     collection, getDocs, doc, updateDoc, addDoc,
     serverTimestamp, query, orderBy, where, limit
@@ -170,9 +170,13 @@ export default function AdminDashboard() {
     const handleStatusUpdate = async (requestId, newStatus, email) => {
         try {
             if (newStatus === 'approved') {
+                const token = await auth.currentUser.getIdToken();
                 const response = await fetch(`/api/v1/admin/requests/${requestId}/approve`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' }
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
                 });
 
                 if (!response.ok) {

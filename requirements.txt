@@ -28,6 +28,7 @@ mypy==1.7.1
 # Utilities
 python-dateutil==2.8.2
 requests==2.31.0
+reportlab==4.0.8
 
 # Production server
 gunicorn==21.2.0

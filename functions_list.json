@@ -1,0 +1,49 @@
+{
+  "status": "success",
+  "result": [
+    {
+      "platform": "gcfv2",
+      "id": "api",
+      "project": "virtualagency-22fda",
+      "region": "us-central1",
+      "httpsTrigger": {},
+      "entryPoint": "api",
+      "runtime": "python311",
+      "source": {
+        "storageSource": {
+          "bucket": "gcf-v2-sources-358556130320-us-central1",
+          "object": "api/function-source.zip",
+          "generation": "1764825760806710"
+        }
+      },
+      "ingressSettings": "ALLOW_ALL",
+      "environmentVariables": {
+        "APP_FIREBASE_PROJECT_ID": "virtualagency-22fda",
+        "APP_FIREBASE_STORAGE_BUCKET": "virtualagency-22fda.firebasestorage.app",
+        "APP_FIREBASE_SERVICE_ACCOUNT_PATH": "./firebase/service-account-key.json",
+        "SECRET_KEY": "dev-secret-key",
+        "ENVIRONMENT": "development",
+        "FIREBASE_CONFIG": "{\"projectId\":\"virtualagency-22fda\",\"storageBucket\":\"virtualagency-22fda.firebasestorage.app\"}",
+        "GCLOUD_PROJECT": "virtualagency-22fda",
+        "EVENTARC_CLOUD_EVENT_SOURCE": "projects/virtualagency-22fda/locations/us-central1/services/api",
+        "FUNCTION_TARGET": "api",
+        "LOG_EXECUTION_ID": "true"
+      },
+      "timeoutSeconds": 60,
+      "uri": "https://us-central1-virtualagency-22fda.cloudfunctions.net/api",
+      "serviceAccount": "358556130320-compute@developer.gserviceaccount.com",
+      "availableMemoryMb": 256,
+      "cpu": 1,
+      "maxInstances": 10,
+      "concurrency": 80,
+      "labels": {
+        "deployment-tool": "cli-firebase",
+        "firebase-functions-hash": "3b50d487e055ee3acbaf7a94c6d9e09e592702b8"
+      },
+      "runServiceId": "api",
+      "codebase": "default",
+      "hash": "3b50d487e055ee3acbaf7a94c6d9e09e592702b8",
+      "state": "ACTIVE"
+    }
+  ]
+}

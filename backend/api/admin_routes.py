@@ -19,6 +19,7 @@ from backend.models.user import UserCreate
 from backend.core.permissions import set_user_role
 from datetime import datetime
 
+
 admin_bp = Blueprint('admin', __name__, url_prefix='/api/v1/admin')
 
 
@@ -181,13 +182,7 @@ def approve_account_request(request_id: str):
             return jsonify({'error': f"Failed to create Auth user: {str(e)}"}), 500
 
         # Create Firestore User
-        user_create_data = UserCreate(
-            email=req_data['email'],
-            password="temp", # Not used as we send reset link
-            first_name=req_data.get('first_name', ''),
-            last_name=req_data.get('last_name', ''),
-            phone=req_data.get('phone', '')
-        )
+        # We manually create the user doc here to be safe and flexible.
         
         # We need to bypass the password check in UserCreate or handle it. 
         # For now, let's assume UserService handles it or we manually create.

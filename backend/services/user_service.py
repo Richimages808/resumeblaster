@@ -31,13 +31,14 @@ class UserService:
     USERS_COLLECTION = 'users'
     
     @staticmethod
-    def create_user(user_data: UserCreate, firebase_uid: str) -> Dict[str, Any]:
+    def create_user(user_data: UserCreate, firebase_uid: str, role: UserRole = UserRole.USER) -> Dict[str, Any]:
         """
         Create a new user in Firestore after Firebase Auth signup.
         
         Args:
             user_data: User creation data.
             firebase_uid: Firebase Auth UID.
+            role: User role (default: USER).
         
         Returns:
             dict: Created user data.
@@ -60,7 +61,7 @@ class UserService:
                 'first_name': user_data.first_name,
                 'last_name': user_data.last_name,
                 'phone': user_data.phone,
-                'role': UserRole.USER.value,
+                'role': role.value,
                 'status': UserStatus.APPROVED.value,  # Regular users auto-approved
                 'created_at': datetime.utcnow(),
                 'updated_at': datetime.utcnow(),
@@ -70,7 +71,7 @@ class UserService:
             user_ref.set(user_dict)
             
             # Set default role in Firebase Auth custom claims
-            set_user_role(firebase_uid, UserRole.USER)
+            set_user_role(firebase_uid, role)
             
             logger.info(f"User created successfully: {firebase_uid}")
             

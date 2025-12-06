@@ -127,6 +127,29 @@ class BookingService:
                 'contract_url': None,
                 'talent_responses': {}  # {talent_id: {response, timestamp}}
             }
+
+            # Handle Digital Signature
+            if booking_data.signature:
+                from backend.services.license_service import LicenseService
+                
+                # Fetch talent name (using first talent for now)
+                talent_name = "Talent"
+                if booking_data.talent_ids:
+                    talent_doc = db.collection(BookingService.USERS_COLLECTION).document(booking_data.talent_ids[0]).get()
+                    if talent_doc.exists:
+                        talent_name = talent_doc.to_dict().get('display_name', 'Talent')
+
+                pdf_url = LicenseService.generate_pdf_agreement(
+                    booking_id=booking_id,
+                    usage_rights=booking_data.usage_rights.dict() if booking_data.usage_rights else {},
+                    talent_name=talent_name,
+                    client_name=client_data.get('display_name', 'Client'),
+                    signature_data=booking_data.signature.dict()
+                )
+                
+                booking_dict['signature'] = booking_data.signature.dict()
+                booking_dict['signature']['agreement_pdf_url'] = pdf_url
+                booking_dict['contract_url'] = pdf_url # Also set as contract URL
             
             booking_ref.set(booking_dict)
             

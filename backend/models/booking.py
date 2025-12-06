@@ -37,12 +37,34 @@ class Location(BaseModel):
     coordinates: Optional[dict] = None  # {lat: float, lng: float}
 
 
+
+class UsageRights(BaseModel):
+    """Usage rights for the booking."""
+    duration: str
+    territory: str
+    media: List[str]
+
+
+
+class Signature(BaseModel):
+    """Digital signature model."""
+    signed_by_client: bool = True
+    client_signature_text: str
+    client_signed_at: datetime
+    client_ip_address: str
+    agreement_version: str = "1.0"
+    agreement_pdf_url: Optional[str] = None
+
+
 class BookingCreate(BaseModel):
     """Model for creating a new booking."""
     talent_ids: List[str] = Field(..., min_items=1)
     shoot_date: date
     location: Location
+    usage_rights: Optional[UsageRights] = None
+    signature: Optional[Signature] = None
     total_budget: float = Field(..., gt=0)
+
     upfront_percentage: int = Field(25, ge=10, le=50)
     payment_terms: int = Field(30, description="Payment terms in days")
     description: Optional[str] = Field(None, max_length=2000)
@@ -70,6 +92,8 @@ class BookingResponse(BaseModel):
     status: BookingStatus
     shoot_date: date
     location: Location
+    usage_rights: Optional[UsageRights] = None
+    signature: Optional[Signature] = None
     budget: BookingBudget
     payment_terms: int
     description: Optional[str] = None

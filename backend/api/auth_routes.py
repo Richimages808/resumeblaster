@@ -67,6 +67,66 @@ def signup():
         return jsonify({'error': str(e)}), 500
 
 
+@auth_bp.route('/signup/client', methods=['POST'])
+def signup_client():
+    """
+    Create a new client account.
+    
+    Request Body:
+        {
+            "email": "client@example.com",
+            "password": "SecurePass123",
+            "first_name": "Jane",
+            "last_name": "Doe",
+            "phone": "+1234567890",
+            "client_type": "business",  # or "individual"
+            "company_name": "Acme Corp", # optional if individual
+            "ein": "12-3456789" # optional
+        }
+    """
+    try:
+        data = request.get_json()
+        
+        # 1. Create User (Auth + Firestore)
+        user_data = UserCreate(**data)
+        
+        # Create user in Firebase Auth
+        user_record = firebase_admin_instance.auth.create_user(
+            email=user_data.email,
+            password=user_data.password,
+            display_name=f"{user_data.first_name} {user_data.last_name}"
+        )
+        
+        # Create user in Firestore with CLIENT role
+        from backend.core.permissions import UserRole
+        user_dict = UserService.create_user(user_data, user_record.uid, role=UserRole.CLIENT)
+        
+        # 2. Create Client Profile
+        from backend.models.user import ClientProfileCreate, ClientType
+        from backend.services.client_service import ClientService
+        
+        client_profile_data = ClientProfileCreate(
+            client_type=data.get('client_type', ClientType.INDIVIDUAL.value),
+            company_name=data.get('company_name'),
+            ein=data.get('ein')
+        )
+        
+        client_profile = ClientService.create_client_profile(user_record.uid, client_profile_data)
+        
+        return jsonify({
+            'message': 'Client account created successfully',
+            'user': user_dict,
+            'profile': client_profile
+        }), 201
+        
+    except PydanticValidationError as e:
+        return jsonify({'error': 'Validation error', 'details': e.errors()}), 400
+    except ConflictError as e:
+        return jsonify({'error': e.message}), 409
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
 @auth_bp.route('/me', methods=['GET'])
 @require_auth
 def get_current_user():
